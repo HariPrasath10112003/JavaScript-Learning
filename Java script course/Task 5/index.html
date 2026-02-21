@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+</head>
+<body>
+    <link rel="stylesheet" href="style.css">
+    <h1 id="one" onclick="deleteitem(event)" >One</h1>
+    <h1 id="two" onclick="deleteitem(event)" >Two</h1>
+    <h1 id="three" onclick="deleteitem(event)" >Three</h1>
+
+<script>
+    var h1=document.getElementById("one")
+    var h1=document.getElementById("two")
+    var h1=document.getElementById("three")
+    function deleteitem(event)
+    {
+     event.target.remove()
+    }
+</script>
+ <script>
+<!-- //for loop with array -->
+var fruit=["apple","orange","grape","mango"]
+console.log(fruit.length)
+for (count=0; count<=3;count=count+1)
+{
+    console.log(fruit[count])
+}
+</script>
+</body>
+</html>
+
+

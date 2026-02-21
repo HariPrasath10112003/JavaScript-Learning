@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions</title>
+</head>
+<body>
+    <select  id="branch">
+        <option value="select">select</option>
+    </select>
+    <script>
+    //Functions - performs specific task
+//            can be called multiple times
+//            optionally takes input as 
+//            parameters and optionally
+//            returns value
+
+//function declaration
+function isPositive(num){//parameter
+    return num>0
+}
+
+console.log(isPositive(-4))//argument
+
+function sayHello(){
+    console.log('hello')
+}
+
+sayHello()
+//hoisting
+// JavaScript Hoisting refers to the 
+// process whereby the interpreter appears
+// to move the declaration of functions, 
+// variables or classes to the top of their
+// scope, prior to execution of the code
+console.log(findProduct(4,7)) 
+
+function findProduct(a,b){
+    return a*b
+}
+
+
+console.log(findProduct)
+console.log(typeof findProduct)
+
+//default parameters
+function greet(name='there'){
+    console.log('hi',name)
+}
+
+greet('Ram')
+greet()
+
+//recursion - function calling itself
+//factorial - product of first n numbers
+//5! = 5*4*3*2*1 = 5*4*3*2*1
+function factorial(n){
+    if(n==1)
+        return 1
+    return n*factorial(n-1)
+}
+console.log(factorial(5))
+
+//function expression 
+//assigned to a variable as object
+//like assigning a variable, this is creating the function name like a variable.
+let a = 100
+
+let isEven = function(num){
+    return num%2==0
+}
+console.log(isEven(5))
+console.log(isEven)
+
+//writing the function to add the numbers inside the array.
+let arr = [ 2, 3, 5, 6, 10]
+let findSum = function(arr){
+    let sum = 0
+    for(let val of arr){
+        sum += val
+    }
+    return sum
+}
+
+console.log(findSum(arr))
+
+
+//arrow function
+//no need to type the function, it automatically considered as a function,
+//because it is inside the parenthesis.
+let volume = (l,b,h) => l*b*h
+console.log(volume(7,8,9))
+
+//findsum is converted as arrow function
+
+let sumOfArr = arr =>{
+    let sum = 0
+    for(let val of arr){
+        sum += val
+    }
+    return sum
+}
+console.log(sumOfArr(arr))
+
+//area of circle
+let area = r => Math.PI*r*r
+console.log(area(5))
+//to clear the console page
+console.clear()
+
+//variable arguments - rest parameters
+//it get multiplied, for how many numbers we given
+let prod = function(...args){ //...args meaning is lot of numbers able to give
+    let result = 1
+    for(let val of args)
+        result *= val
+    return result 
+}
+
+let prod2 = function(){
+    let result = 1
+    for(i=0;i<arguments.length;i++)
+      result *= arguments[i]
+    return result 
+
+}
+console.log(prod2(7,6,5,4))
+
+
+//Generators - generates value one by one
+
+function* indexGenerator(){ //for generator, * should be given
+    let index = 1
+    while(true){
+        yield index++ //yield is nothing but return 
+    }
+}
+
+const gen = indexGenerator();
+console.log(gen.next().value)
+console.log(gen.next().value)
+console.log(gen.next().value)
+console.log(gen.next().value)
+
+console.clear()
+
+//callback--calling function as a argument 
+function rough(){
+    let a = 10
+    console.log(a)
+}
+rough()
+
+let b = function(){
+    rough()
+}
+b()
+
+//logic first example for this 
+//callback - Function passed as argument
+
+function greetConsole(name){
+    console.log('hello',name)
+}
+
+function greetHeading(name){
+    const heading = document.querySelector('h1')
+    heading.innerHTML = 'hello ' + name
+}
+
+function greet(callback){
+    console.log(callback)
+    callback('Ram')
+}
+
+greet(greetConsole)
+// greet(greetHeading)
+
+//defining what is inside that function inside the arrow function 
+greet(name => {
+    const heading = document.querySelector('h1')
+    heading.innerHTML = 'hello ' + name
+})
+console.clear()
+
+//for each in java script
+//forEach() means:
+//“Do this action for every element in the array.”
+//basic syntax
+array.forEach(function(item, index, array) {
+    // code
+});
+// item → the current value in the array
+// index → the position number (0, 1, 2…)
+// array → the whole array (rarely used)
+
+//simple example
+let arr = [10, 20, 30];
+
+arr.forEach(function(value) {
+    console.log(value);
+});
+
+// output:10
+// 20
+// 30
+
+//index use pannuna example:
+let fruits = ["apple", "banana", "mango"];
+
+fruits.forEach(function(item, index) {
+    console.log(index, item);
+});
+//output:
+// 0 apple
+// 1 banana
+// 2 mango
+
+//example: sum of the array using for each
+let numbers = [2, 3, 5, 6, 10];
+let sum = 0;
+
+numbers.forEach(function(num) {
+ sum=sum+num;
+});
+
+console.log(sum);
+
+//output: 26
+
+//passing the array elements to the dropdown by using for each
+arr = ['ECE', 'IT', 'CSC', 'EEE']
+
+arr.forEach(val => {
+    const opt = document.createElement('option')
+    opt.textContent = val
+    opt.value = val
+    document.getElementById('branch').appendChild(opt)
+});
+
+// console.clear()
+
+//exercise: find the sum of positive numbers only by using foreach
+
+
+let input = [6, -5, 7, -2, 4, 6, -1];
+let sum = 0;
+input.forEach(item => {
+    if (item > 0) {
+        sum += item;
+    }
+});
+
+console.log(sum);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
+

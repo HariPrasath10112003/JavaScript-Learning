@@ -1,0 +1,22 @@
+ <h1 id="result">Name</h1>
+
+<button id="first" onclick="update(event)">Tamil</button>
+<!-- event is the object of the browser, it shows what are the contents presented inside that  event in the console -->
+<button onclick="update(event)" id="second">Hari</button>
+<button onclick="update(event)" id="third">Naveen</button>
+<button onclick="update(event)" id="fourth">Giri</button>
+
+<script>
+    //select the elements
+    var five = document.getElementById("first")
+    var six = document.getElementById("second")
+    var seven = document.getElementById("third")
+    var eight = document.getElementById("fourth")
+    var output = document.getElementById("result")
+    //show what to do 
+    function update(event)
+    {
+    output.textContent=event.target.textContent
+    }
+</script> 
+

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <p>This is the calculator without buttons. Enter your number like (3+5). You will get the required answer.</p>
+
+    <input type="text" id="input" placeholder="Enter your number"><br><br>
+    <button onclick="update()">Result</button>
+
+    <p id="result">Here is your answer</p>
+
+    <script>
+        function update() {
+            let inside = document.getElementById("input").value;
+            let outside = document.getElementById("result");
+
+            let operators = ["+", "-", "*", "/"];
+            let operatorFound = null;
+
+            // Find which operator is inside input
+            for (let op of operators) {
+                if (inside.includes(op)) {
+                    operatorFound = op;
+                    break;
+                }
+            }
+
+            if (!operatorFound) {
+                outside.innerText = "Invalid input! No operator found.";
+                return;
+            }
+
+            // Split into two numbers
+            let parts = inside.split(operatorFound);
+
+            let num1 = Number(parts[0]);
+            let num2 = Number(parts[1]);
+
+            if (isNaN(num1) || isNaN(num2)) {
+                outside.innerText = "Please enter valid numbers!";
+                return;
+            }
+
+            let answer;
+
+            switch (operatorFound) {
+                case "+":
+                    answer = num1 + num2;
+                    break;
+
+                case "-":
+                    answer = num1 - num2;
+                    break;
+
+                case "*":
+                    answer = num1 * num2;
+                    break;
+
+                case "/":
+                    if (num2 === 0) {
+                        answer = "Cannot divide by zero!";
+                    } else {
+                        answer = num1 / num2;
+                    }
+                    break;
+
+                default:
+                    answer = "Unknown operator!";
+            }
+
+            outside.innerText = "Answer: " + answer;
+        }
+    </script>
+
+</body>
+</html>

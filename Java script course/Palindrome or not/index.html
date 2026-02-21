@@ -1,0 +1,41 @@
+<!-- <h1>Palindrome or Not checker</h1>
+<input id="enter" type="text" placeholder="Type the sentence">
+<br>
+<br>
+<button onclick="final()">Check</button>
+<script>
+   var input=document.getElementById("enter")
+   function final(){
+    console.log(input)
+   }
+</script>
+
+-------------------------------------------- -->
+
+<h1>Palindrome or Not Checker</h1>
+
+<input id="enter" type="text" placeholder="Type the sentence">
+<br><br>
+
+<button onclick="finalCheck()">Check</button>
+
+<p id="result" style="font-weight:bold; font-size:20px;"></p>
+
+<script>
+    function finalCheck() {
+        let text = document.getElementById("enter").value;
+
+        // Remove all non-alphanumeric characters & convert to lowercase
+        let cleanText = text.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+
+        // Reverse the cleaned text
+        let reversedText = cleanText.split("").reverse().join("");
+
+        // Compare and display result
+        if (cleanText === reversedText) {
+            document.getElementById("result").innerHTML = `${text} is a Palindrome ✔️`;
+        } else {
+            document.getElementById("result").innerHTML = `${text} is NOT a Palindrome ❌`;
+        }
+    }
+</script>

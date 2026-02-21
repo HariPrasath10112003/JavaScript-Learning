@@ -1,0 +1,17 @@
+
+ body{
+    text-align: center;
+    border:1px solid;
+    margin-top: 250px;
+    background-color: aquamarine;
+ }
+ input{
+        border:1px solid;
+        padding-top: 10%;
+        /* margin-top: 100px; */
+
+ }
+ button{
+    border: 1px solid;
+    text-align: center;
+ }

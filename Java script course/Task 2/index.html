@@ -1,0 +1,16 @@
+<button onclick="output()">It will add what you want to add</button>
+<div id="result">
+
+</div>
+<script>
+    // select the element ---- which should be manipulate and that should be selected
+   var update= document.getElementById("result")
+   function output()
+   {
+    // create new element or new html tag
+    var newelement = document.createElement("h1")
+    // what should be add to that tag
+    newelement.textContent="Hello"
+     update.append(newelement)
+   }
+</script>
